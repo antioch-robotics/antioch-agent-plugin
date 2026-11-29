@@ -1,9 +1,9 @@
 # Record Python work inside a session
 
 Direct calls record work in the calling process, which must run inside a
-session: a command started with `antioch service exec`, or a shell or
-notebook on the session. They do not build services, allocate compute, or
-start a simulator.
+session (a command started with `antioch service exec`, or a shell or
+notebook on the session) or a workflow function task. They do not build
+services, allocate compute, or start a simulator.
 
 ## Source-backed calls and context blocks
 
@@ -56,13 +56,16 @@ stop that scope first.
 
 ## Recording authority
 
-Recording uses the session's credentials and inherits the process stream
-grant; it does not create one. Admission must succeed before the body runs.
-The run is bound to the calling process: it runs beside that process's other
-work instead of queueing behind the session's runs, and it has no managed
-rerun. Source-free runs use the `<kernel>` label.
+Recording uses the session's or function task's credentials and inherits
+the process stream grant; it does not create one. Admission must succeed
+before the body runs. In a session the run is bound to the managed command
+or kernel it belongs to, even when a child process opens it: it runs beside
+that command's other work instead of queueing behind the session's runs. In a workflow function task it is bound to the task
+attempt, which seals it if it is still open when the attempt or workflow
+ends. Either way it has no managed rerun; repeat a workflow with
+`antioch workflow rerun RUN`. Source-free runs use the `<kernel>` label.
 
-Outside a session, a direct call stops with one line naming
+Outside a session or workflow function task, a direct call stops with one line naming
 `antioch scenario run NAME` and `antioch service exec`.
 `Scenario(..., control=None)` explicitly selects offline work with no
 project/auth read or upload; a missing session never causes an automatic
@@ -73,8 +76,9 @@ saved record rather than treating local files as uploaded evidence.
 
 Cancellation is cooperative: call `run.raise_if_cancelled()`; finalization
 also observes cancellation. Antioch never signals the calling process. It
-closes a cancelled run shortly after if the process does not report, and it
-closes the run with its saved results when the process exits or the session
-ends first.
+closes a cancelled run shortly after if the process does not report. An
+unfinished session recording closes with its saved results when the managed
+command or kernel it belongs to exits, or when the session ends first; a
+workflow task's recording is sealed when its attempt or the workflow ends.
 
 Offline recording can retain a local RRD and results, but `run.add_artifact` requires a managed record and refuses offline uploads. Use [telemetry](telemetry.md) for the saved file's contents, [Jupyter](../../agentic-simulation/references/jupyter.md) for kernel lifecycle, and [scenario design](../SKILL.md#choose-the-next-reference) for typed definitions and checks. To turn the experiment into repeatable fresh-process work, use [managed dispatch](../../antioch-platform/references/scenarios.md).

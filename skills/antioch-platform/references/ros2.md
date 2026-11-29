@@ -13,11 +13,12 @@ decorator and a command with `--service`.
 ## Discovery and transport
 
 Service names resolve declared routes. Multicast and shared memory do not
-cross isolated services. A discovery server finds participants but does not
-relay their application data: configure reachable data locators/ports and
-verify actual publisher-to-subscriber messages, QoS, and both directions.
-Multicast between services can happen to work on some cells; the CLI still
-warns, because it is not guaranteed. Configure a discovery server:
+cross isolated services. The CLI warns, rather than refuses, when two active
+services declare the same `ROS_DOMAIN_ID` in `antioch.yaml` and one lacks
+unicast discovery settings. A discovery server finds participants
+but does not relay their application data: configure reachable data
+locators/ports and verify actual publisher-to-subscriber messages, QoS, and
+both directions. Configure a discovery server:
 
 ```yaml
 services:

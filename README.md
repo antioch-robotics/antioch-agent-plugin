@@ -30,8 +30,9 @@ pins are not interchangeable.
 
 The `antioch-jupyter` MCP server (launched by `antioch-jupyter-mcp`) exposes
 `jupyter_connect`, `jupyter_execute`, and `jupyter_kernel`. They connect to the
-session `jupyter_connect` names with `session`, or else your only running
-session of the current project (with several, it refuses and lists them),
+session `jupyter_connect` names with `session`, or else select the only session
+you started for the current project that is not stopping, stopped or failed
+(with several, it refuses and lists them),
 select a kernel, run stateful cells, return their output as plain text and
 images, and interrupt, restart, or stop the kernel. Each cell runs after the
 project's synced files are applied. Execution has no implicit viewport capture.

@@ -77,23 +77,24 @@ the dependent keeps running.
 
 One GPU class applies to the session; conflicting service classes are
 refused. Engine services default to their engine's recommended class, and
-non-engine projects without a GPU request use CPU capacity. Machine cells
-expose GPUs to each application container; Kubernetes gives devices to one
-service, preferring an engine service. Do not assume every helper can access CUDA; check the session's actual GPU allocation before depending on it. There are no fractional or cross-user allocations.
+non-engine projects without a GPU request use CPU capacity. Every
+application container of a GPU session sees the session's GPUs, though a
+helper can still hide them from its own processes (`CUDA_VISIBLE_DEVICES`),
+so check CUDA access in the helper that needs it. There are no fractional
+or cross-user allocations.
 
-All of a session's services share one machine; `with:` placement groups are
-accepted and ignored. A top-level `region: uk` (or `us-central`) pins every
+All of a session's services share the same compute; `with:` placement groups
+are accepted and ignored. A top-level `region: uk` (or `us-central`) pins every
 session of the project there, including the ones Antioch starts for runs,
-and `resources.region` still works as its spelling; a region no cell serves
-is refused. A top-level `cloud: gcp` (or `nebius`), or `resources.cloud`,
-pins the cloud the same way, and combines with `region`. Without a pin, placement prefers available compute, recent project reuse, and nearby capacity using measured latency before allocating more machines. Inspect the selected session's region rather than assuming every session lands in the same place.
+and `resources.region` still works as its spelling; a region Antioch does not
+serve is refused. A top-level `cloud: gcp` (or `nebius`), or `resources.cloud`,
+pins the cloud the same way, and combines with `region`. Without a pin, placement prefers compute that is free now over compute that can grow to hold the session, and within each ranks regions by measured latency in 10 ms bands. If compatible compute is temporarily unavailable, the session waits; if no region supports the requested resources, Antioch refuses the request. Inspect the selected session's region rather than assuming every session lands in the same place.
 
 Omitted CPU/memory means no request or limit; declared values reserve and cap
 that service's resources (cores or milli-units, quantities such as `4Gi`).
 
 Use the schema for `stop_grace_period`, `shm_size`, `tmpfs`, `user`, and
-permitted `ipc`, `cap_add`, and `devices` values; some require machine cells
-and are refused on Kubernetes cells. Restart defaults to `never`;
+permitted `ipc`, `cap_add`, and `devices` values. Restart defaults to `never`;
 `on-failure` permits three retries, and `always` restarts after any exit.
 
 ## Routes

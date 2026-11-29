@@ -1,6 +1,6 @@
 ---
 name: scenario-design
-version: "1.4.21"
+version: "1.4.22"
 description: Use when authoring Antioch scenarios, typed cases, measured checks, results, artifacts, or telemetry. Covers evaluation and recording; use antioch-platform for dispatch/history and the Isaac skills for native simulator code.
 ---
 

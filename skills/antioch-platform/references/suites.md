@@ -44,7 +44,7 @@ starts, on any session, so later local edits do not reach queued members.
 
 Each child's `@antioch.scenario(service="fluoro")` selects its execution
 container and reruns keep it; when several services are eligible, scenarios
-without `service=` are ambiguous. Live Rerun follows the active child; native Isaac/WebRTC video follows the selected service when it provides a stream. Pass `--stream` to request live Isaac video and live Rerun telemetry for the suite; `SimulationConfig(stream=False)` still suppresses a scenario's video. Without the flag, runs are headless and telemetry is only the saved `telemetry` artifact.
+without `service=` are ambiguous. Live Rerun follows the active child; native Isaac/WebRTC video follows the selected service when it provides a stream. Pass `--stream` or `--no-stream` to override each scenario's `SimulationConfig(stream=...)`, which decides video when you pass neither; see [simulation configuration](simulation-code.md#simulationconfig). Every dispatched run tries to serve live Rerun telemetry either way, beside the saved `telemetry` artifact.
 
 A suite continues after a child fails, errors, or times out. Releasing an
 Antioch-managed session ends that child as `session released`; its siblings
