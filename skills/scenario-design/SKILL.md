@@ -36,7 +36,7 @@ locally without Isaac.
 
 Keep module imports free of simulation, network, or file-writing effects.
 `antioch scenario collect --json` validates definitions, not the body;
-`scenario_paths` in the manifest limits discovery; without it, discovery scans the project. `antioch.scenarios()` reads definitions already registered in the current process, whereas [client collection](../antioch-platform/references/python-client.md#collect-inspect-and-submit) discovers and expands project source.
+`scenario_paths` in the manifest limits discovery; without it, discovery scans the project. `antioch.scenarios()` reads definitions already registered in the current process, whereas [client collection](../antioch-platform/topics/python-client.md#collect-inspect-and-submit) discovers and expands project source.
 
 ## Inputs and execution policy
 
@@ -45,7 +45,7 @@ correlated `combinations`; use helper objects, not bare dictionaries, in
 `cases=`. IDs can format resolved parameters; omitted IDs are derived.
 Expansion is capped at 2,000 cases per scenario. Use cases for independent
 outcomes and comparisons, or an internal loop for one evaluation/dataset
-lifecycle; [suite selectors](../antioch-platform/references/suites.md) group
+lifecycle; [suite selectors](../antioch-platform/topics/suites.md) group
 cases in YAML.
 
 ```python
@@ -69,7 +69,7 @@ and the task starts Isaac Sim itself with
 `start_isaac_sim(config, kit_cache=path)` from `antioch-isaac-sim`, which
 loads the cache before Kit starts and saves it when the task returns.
 
-`service` selects an eligible active container; it does not activate a profile. Omit it only when the active graph has one eligible service. `profile` includes helper services in the dispatched revision; `restart_services` restarts their processes and waits for fresh health before each managed run. Direct calls apply neither policy. For development with those helpers, or to target a session explicitly, start the required graph with `antioch session new --profile perception`. A submitted bundle reaches every mapped service, but a service outside `restart_services` keeps its existing process. If its files differ from those that process started with, the run reports earlier service code. Restart that helper between runs or add it to this policy. See [manifest services](../antioch-platform/references/manifest.md#services-and-images) and [restart behavior](../antioch-platform/references/sessions.md#run-and-sync-source).
+`service` selects an eligible active container; it does not activate a profile. Omit it only when the active graph has one eligible service. `profile` includes helper services in the dispatched revision; `restart_services` restarts their processes and waits for fresh health before each managed run. Direct calls apply neither policy. For development with those helpers, or to target a session explicitly, start the required graph with `antioch session new --profile perception`. A submitted bundle reaches every mapped service, but a service outside `restart_services` keeps its existing process. If its files differ from those that process started with, the run reports earlier service code. Restart that helper between runs or add it to this policy. See [manifest services](../antioch-platform/topics/manifest.md#services-and-images) and [restart behavior](../antioch-platform/topics/sessions.md#run-and-sync-source).
 
 ## Measured verdicts
 
@@ -94,7 +94,7 @@ unexpected exceptions still produce `ERRORED`.
 
 Keep thresholds and summaries in JSON results and do not write the reserved `checks` key. `run.add_results({...})` stores several results together; values must be finite, JSON-compatible values, so convert arrays and tensors before storing a small summary. Keep large arrays, tables, images, and files in artifacts instead. Artifact names are unique within a run; use `name=` when files share a basename. `output` and `telemetry` are reserved artifact names. An artifact uploads when `add_artifact` is called; keep many small files in one archive to avoid an upload for each.
 
-`run.params`, `case_id`, `tags`, `scenario_run_id`, `suite_run_id`, `suite`, and `suite_position` describe the current evaluation. `wall_s` and `sim_s` distinguish elapsed wall time from simulation time; `sim_s` can be absent without a simulator, and a loop that steps Newton or MuJoCo-Warp without Kit sets it with `run.set_sim_time(seconds)` ([telemetry](references/telemetry.md#simulation-time-without-kit)). Long loops should call `run.raise_if_cancelled()` so a requested cancellation can stop useful work promptly; it reads a flag refreshed in the background and never waits on the network, so calling it every step is fine. [In-session recording](references/recording.md#cancellation-and-process-exit) explains why a direct call cannot rely on the platform killing its parent process.
+`run.params`, `case_id`, `tags`, `scenario_run_id`, `suite_run_id`, `suite`, and `suite_position` describe the current evaluation. `wall_s` and `sim_s` distinguish elapsed wall time from simulation time; `sim_s` can be absent without a simulator, and a loop that steps Newton or MuJoCo-Warp without Kit sets it with `run.set_sim_time(seconds)` ([telemetry](topics/telemetry.md#simulation-time-without-kit)). Long loops should call `run.raise_if_cancelled()` so a requested cancellation can stop useful work promptly; it reads a flag refreshed in the background and never waits on the network, so calling it every step is fine. [In-session recording](topics/recording.md#cancellation-and-process-exit) explains why a direct call cannot rely on the platform killing its parent process.
 
 ## Record a video
 
@@ -113,15 +113,15 @@ when it is called, a scenario's or a script's `antioch.Telemetry`, beside
 native `rr.log` calls. Use
 `scalar` for metrics, `image` for raw RGB/RGBA review frames, and `value`
 for Rerun archetypes; image calls take a path and then pixels:
-`logger.image("camera/front", rgb)`. Read [telemetry](references/telemetry.md)
+`logger.image("camera/front", rgb)`. Read [telemetry](topics/telemetry.md)
 for image encoding, timelines, geometry, layouts, and diagnosing RRDs.
 
 After execution, inspect the checks, results, and relevant artifacts through
-[run history](../antioch-platform/references/scenarios.md). Smooth video
+[run history](../antioch-platform/topics/scenarios.md). Smooth video
 alone does not establish physical correctness.
 
 For imported scenario calls or notebook recording inside a session, read
-[in-session recording](references/recording.md). Native simulator APIs belong
+[in-session recording](topics/recording.md). Native simulator APIs belong
 to [Isaac Sim](../isaac-sim-6/SKILL.md), [Isaac Lab](../isaac-lab-3/SKILL.md),
 and [research](../antioch-research/SKILL.md).
 
@@ -130,8 +130,8 @@ and [research](../antioch-research/SKILL.md).
 | Task | Load when needed |
 |---|---|
 | Choose typed inputs, cases, or a pass/fail criterion | This skill's authoring, input, and measured-verdict sections |
-| Save camera images, metrics, geometry, and a useful viewer layout | [Telemetry and viewer layouts](references/telemetry.md) |
-| Stream or save telemetry from a script or notebook without a run | [Scripts and notebooks](references/telemetry.md#scripts-and-notebooks) |
-| Record code in a script or notebook; handle offline work or cancellation | [In-session recording](references/recording.md) |
-| Run, compare, download, cancel, or repeat saved work | [Scenario history](../antioch-platform/references/scenarios.md) and [suites](../antioch-platform/references/suites.md) |
+| Save camera images, metrics, geometry, and a useful viewer layout | [Telemetry and viewer layouts](topics/telemetry.md) |
+| Stream or save telemetry from a script or notebook without a run | [Scripts and notebooks](topics/telemetry.md#scripts-and-notebooks) |
+| Record code in a script or notebook; handle offline work or cancellation | [In-session recording](topics/recording.md) |
+| Run, compare, download, cancel, or repeat saved work | [Scenario history](../antioch-platform/topics/scenarios.md) and [suites](../antioch-platform/topics/suites.md) |
 | Iterate on native code before making a recorded evaluation | [Agentic simulation](../agentic-simulation/SKILL.md) |

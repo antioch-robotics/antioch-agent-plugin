@@ -66,8 +66,8 @@ interfaces, not physical behavior.
 
 The Isaac Sim index omits `source/deprecated`, including classic
 `isaacsim.core.api` World, objects, and scenes. For those, use
-`inspect.signature` or `inspect.getsource` in a [Jupyter kernel](../agentic-simulation/references/jupyter.md).
-For Rerun, check the [telemetry pin](../scenario-design/references/telemetry.md)
+`inspect.signature` or `inspect.getsource` in a [Jupyter kernel](../agentic-simulation/topics/jupyter.md).
+For Rerun, check the [telemetry pin](../scenario-design/topics/telemetry.md)
 against index coverage and use matching versioned documentation when needed.
 For ROS 2, the engine and the indexed ROS corpora are Jazzy; a service image
 on another distro checks that distro's versioned upstream pages, and the
@@ -90,6 +90,6 @@ Label runtime behavior that remains untested.
 | How do I configure a Lab environment, policy, or demonstration? | [Isaac Lab](../isaac-lab-3/SKILL.md) |
 | How do I connect a ROS 2 stack, Nav2, or MoveIt 2 to the simulator? | [ROS 2](../ros2/SKILL.md) |
 | How do I verify a method and preserve evidence? | [Agentic simulation](../agentic-simulation/SKILL.md) and [scenario design](../scenario-design/SKILL.md) |
-| How do I diagnose image, geometry, or timeline output? | [Telemetry](../scenario-design/references/telemetry.md) |
+| How do I diagnose image, geometry, or timeline output? | [Telemetry](../scenario-design/topics/telemetry.md) |
 
-`antioch setup` adds Research as the `antioch-research` MCP server, which uses the agent's environment and existing Antioch sign-in; no separate research key is needed. Its tools reach the agent in the first agent session that starts after setup, so if they are missing, ask the person to start a new agent session in the project folder. If a call answers that the server is busy, retry it once an earlier call returns. Tool names may carry a host-specific namespace. [Authentication](../antioch-platform/references/auth.md) and [environment setup](../antioch-platform/references/environment.md) explain access and SDK selection. If the index abstains or has no matching version, use official versioned sources and state that gap instead of presenting an unrelated hit as evidence.
+`antioch setup` adds Research as the `antioch-research` MCP server, which uses the agent's environment and existing Antioch sign-in; no separate research key is needed. Its tools reach the agent in the first agent session that starts after setup, so if they are missing, ask the person to start a new agent session in the project folder. If a call answers that the server is busy, retry it once an earlier call returns. Tool names may carry a host-specific namespace. [Authentication](../antioch-platform/topics/auth.md) and [environment setup](../antioch-platform/topics/environment.md) explain access and SDK selection. If the index abstains or has no matching version, use official versioned sources and state that gap instead of presenting an unrelated hit as evidence.

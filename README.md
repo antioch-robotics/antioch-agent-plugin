@@ -1,6 +1,6 @@
 # Antioch Agent Plugin
 
-> This plugin is frozen at version 0.2.965 and receives no further updates. Upgrade to Antioch SDK 0.6 or later and run `uv run antioch setup`, which installs the skills and research tools into your project.
+> This plugin is frozen at version 0.2.966 and receives no further updates. Upgrade to Antioch SDK 0.6 or later and run `uv run antioch setup`, which installs the skills and research tools into your project.
 
 Project guidance, research, and interactive simulation tools for agents working with
 [Antioch](https://antioch.com). The plugin helps an agent work in your existing

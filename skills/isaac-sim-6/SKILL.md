@@ -9,7 +9,7 @@ description: Use for Isaac Sim scene, USD, physics, robot, sensor, rendering, an
 The runtime pin is **Isaac Sim 6.0.1 / Kit 110.1.2**. Author code without a
 local simulator; Antioch runs it in the remote simulator service. Load
 [Antioch platform](../antioch-platform/SKILL.md) for project and session
-setup; its [environment guide](../antioch-platform/references/environment.md)
+setup; its [environment guide](../antioch-platform/topics/environment.md)
 owns engine selection and dependencies.
 
 This copy is for a session project, which has an `antioch.yaml`. For Isaac
@@ -35,7 +35,7 @@ One process has one app and stepping owner. Do not create another
 `antioch.world()` returns the classic Isaac Sim World, not an Isaac Lab
 handle; `antioch.stage()` returns the USD stage, and `antioch.application()` returns the app handle. Identical startup is a no-op;
 a conflicting configuration needs a new process. For a complete script and
-`SimulationConfig` options, read [simulation code](../antioch-platform/references/simulation-code.md).
+`SimulationConfig` options, read [simulation code](../antioch-platform/topics/simulation-code.md).
 
 For types without importing the simulator during local discovery:
 
@@ -52,7 +52,7 @@ def current_stage() -> "Usd.Stage":
     return antioch.stage()
 ```
 
-`SimulationConfig.viewport_updates` controls the default viewport independently of streaming. `None` follows the stream; `True` keeps viewport rendering enabled, and `False` pauses it, including any stream image. Use `True` for code that waits on viewport rendering, such as a Replicator orchestrator running without a stream. Kit must still receive updates from the stepping owner. See [rendering](references/isaac-sim-rendering.md) and [simulation configuration](../antioch-platform/references/simulation-code.md).
+`SimulationConfig.viewport_updates` controls the default viewport independently of streaming. `None` follows the stream; `True` keeps viewport rendering enabled, and `False` pauses it, including any stream image. Use `True` for code that waits on viewport rendering, such as a Replicator orchestrator running without a stream. Kit must still receive updates from the stepping owner. See [rendering](topics/isaac-sim-rendering.md) and [simulation configuration](../antioch-platform/topics/simulation-code.md).
 
 ## Native APIs and live state
 
@@ -81,27 +81,27 @@ Define the success check before running. Source inspection verifies an API contr
 
 ## Domain references
 
-Start with [assets](../antioch-platform/references/assets.md) to find
+Start with [assets](../antioch-platform/topics/assets.md) to find
 existing content in Antioch's catalog or Isaac's native library.
 
 | Task | Native guidance |
 |---|---|
-| Bodies, collision, materials, joints, backends | [Physics](references/physics-simulation.md) |
-| Layers, composition, variants, instancing | [USD architecture](references/usd-composition-architecture.md) |
-| Asset packaging and delivery | [USD pipeline](references/usd-pipeline.md) |
-| Bounds, units, placement, frames | [Spatial reasoning](references/spatial-reasoning.md) |
-| Layout algorithms, containment, repeated assets, support surfaces | [Advanced spatial reasoning](references/spatial-reasoning-advanced.md) |
-| Impact, feeders, spinning bodies, contact chains, mechanisms | [Physics experiments](references/physics-simulation-examples.md) |
-| Import URDF/MJCF and inspect robots | [Conversion](references/urdf-mjcf-to-usd-conversion.md), [articulations](references/usd-articulation.md) |
-| Cameras, calibration, RTX and physics sensors | [Sensors](references/isaac-sim-sensor.md), [cameras](references/isaac-camera.md) |
-| Maps, footprints, paths, wheeled control | [Navigation primitives](references/navigation-primitives.md), [occupancy maps](references/occupancy-map.md), [robot navigation](references/isaac-sim-robot-navigation.md) |
-| Reach, grasp, transport, avoid obstacles | [Manipulation](references/manipulation-ik.md), [motion generation](references/motion-generation.md) |
-| Lighting, materials, images, video | [Rendering](references/isaac-sim-rendering.md) |
-| Annotated or mobile-robot datasets | [Data collection](references/data-collection-sim.md), [MobilityGen](references/mobility-gen.md) |
-| Runtime failures or evidence review | [Troubleshooting](references/isaac-sim-troubleshooting.md), [validation](references/isaac-sim-validator.md), [quality criteria](references/isaac-sim-validator-references-quality-criteria.md) |
+| Bodies, collision, materials, joints, backends | [Physics](topics/physics-simulation.md) |
+| Layers, composition, variants, instancing | [USD architecture](topics/usd-composition-architecture.md) |
+| Asset packaging and delivery | [USD pipeline](topics/usd-pipeline.md) |
+| Bounds, units, placement, frames | [Spatial reasoning](topics/spatial-reasoning.md) |
+| Layout algorithms, containment, repeated assets, support surfaces | [Advanced spatial reasoning](topics/spatial-reasoning-advanced.md) |
+| Impact, feeders, spinning bodies, contact chains, mechanisms | [Physics experiments](topics/physics-simulation-examples.md) |
+| Import URDF/MJCF and inspect robots | [Conversion](topics/urdf-mjcf-to-usd-conversion.md), [articulations](topics/usd-articulation.md) |
+| Cameras, calibration, RTX and physics sensors | [Sensors](topics/isaac-sim-sensor.md), [cameras](topics/isaac-camera.md) |
+| Maps, footprints, paths, wheeled control | [Navigation primitives](topics/navigation-primitives.md), [occupancy maps](topics/occupancy-map.md), [robot navigation](topics/isaac-sim-robot-navigation.md) |
+| Reach, grasp, transport, avoid obstacles | [Manipulation](topics/manipulation-ik.md), [motion generation](topics/motion-generation.md) |
+| Lighting, materials, images, video | [Rendering](topics/isaac-sim-rendering.md) |
+| Annotated or mobile-robot datasets | [Data collection](topics/data-collection-sim.md), [MobilityGen](topics/mobility-gen.md) |
+| Runtime failures or evidence review | [Troubleshooting](topics/isaac-sim-troubleshooting.md), [validation](topics/isaac-sim-validator.md), [quality criteria](topics/isaac-sim-validator-references-quality-criteria.md) |
 | ROS 2 topics, TF, Nav2, or MoveIt 2 on a simulated robot | [ROS 2](../ros2/SKILL.md) |
 
-For motion-generation work, load the specific step you are implementing: [workflow](references/motion-generation-references-workflow.md), [world binding](references/motion-generation-references-world-binding.md), [control loop](references/motion-generation-references-control-loop.md), [frames and grasping](references/motion-generation-references-frames-and-grasping.md), or [cuMotion setup](references/motion-generation-references-cumotion.md).
+For motion-generation work, load the specific step you are implementing: [workflow](topics/motion-generation-references-workflow.md), [world binding](topics/motion-generation-references-world-binding.md), [control loop](topics/motion-generation-references-control-loop.md), [frames and grasping](topics/motion-generation-references-frames-and-grasping.md), or [cuMotion setup](topics/motion-generation-references-cumotion.md).
 
 For a failure, start with the run's status, first error, input, and smallest
 reproduction. See [agentic simulation](../agentic-simulation/SKILL.md) to

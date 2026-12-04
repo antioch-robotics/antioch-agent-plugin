@@ -55,9 +55,9 @@ configuration comes from `isaaclab_physx.physics.PhysxCfg`. Newton-native
 features do not imply support through every Lab asset, sensor, or solver,
 and the managed Antioch path runs Kit; kit-less upstream examples are a
 different launch path. Select images and dependencies through the platform's
-[environment guide](../antioch-platform/references/environment.md).
+[environment guide](../antioch-platform/topics/environment.md).
 
-Load [environment authoring](references/env-authoring.md) for state/reset
+Load [environment authoring](topics/env-authoring.md) for state/reset
 contracts, a rollout probe, RL adapters, and demonstration workflows. Before
 scaling, verify observations, actions, frames, limits, termination conditions,
 and complete resets. Random actions test startup, not policy quality; finite
@@ -72,11 +72,11 @@ for iterative experiments.
 
 | Task | Guide |
 |---|---|
-| Define manager terms, actions, observations, rewards, or episode resets | [Environment structure and state](references/env-authoring.md#choose-the-environment-boundary) |
-| Check a shipped task before adding complexity | [Small rollout probe](references/env-authoring.md#small-startup-probe) |
-| Register a task, choose an RL adapter, or load a checkpoint | [Registration and RL](references/env-authoring.md#registration-and-rl) |
-| Record/replay demonstrations or generate Mimic data | [Demonstrations and imitation](references/env-authoring.md#demonstrations-and-imitation) |
-| Scale environments while keeping a useful evaluation | [Scaling and evaluation](references/env-authoring.md#scaling-and-evaluation) |
-| Import a robot or validate its articulation | [Conversion](../isaac-sim-6/references/urdf-mjcf-to-usd-conversion.md) and [articulations](../isaac-sim-6/references/usd-articulation.md) |
+| Define manager terms, actions, observations, rewards, or episode resets | [Environment structure and state](topics/env-authoring.md#choose-the-environment-boundary) |
+| Check a shipped task before adding complexity | [Small rollout probe](topics/env-authoring.md#small-startup-probe) |
+| Register a task, choose an RL adapter, or load a checkpoint | [Registration and RL](topics/env-authoring.md#registration-and-rl) |
+| Record/replay demonstrations or generate Mimic data | [Demonstrations and imitation](topics/env-authoring.md#demonstrations-and-imitation) |
+| Scale environments while keeping a useful evaluation | [Scaling and evaluation](topics/env-authoring.md#scaling-and-evaluation) |
+| Import a robot or validate its articulation | [Conversion](../isaac-sim-6/topics/urdf-mjcf-to-usd-conversion.md) and [articulations](../isaac-sim-6/topics/usd-articulation.md) |
 
 These guides adapt native workflow ownership to Antioch sessions. They do not replace Lab's native scene, manager, training, or reset APIs. Use the pinned upstream implementation through [research](../antioch-research/SKILL.md) when selecting an unfamiliar term or backend feature.

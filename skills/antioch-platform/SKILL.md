@@ -44,7 +44,7 @@ using them.
 Workflows are in alpha and turned on per organization. When setup says they
 are not on for the person's organization and writes no `hello.py`, make a
 session project in the same folder with `uv run antioch init` instead and
-follow [A session project](references/environment.md#a-session-project).
+follow [A session project](topics/environment.md#a-session-project).
 
 For Antioch's staging deployment, replace the middle two commands with:
 
@@ -100,7 +100,7 @@ later): it declares its compute in Python and needs no `antioch.yaml`. The rest 
 which keep their services in `antioch.yaml` and run them in sessions from
 `antioch session new`. Session code starts Isaac Sim with
 `antioch.start_simulation(antioch.SimulationConfig(...))`
-([simulation code](references/simulation-code.md)); a workflow task starts
+([simulation code](topics/simulation-code.md)); a workflow task starts
 it with the Isaac Sim extension's `start_isaac_sim` instead.
 
 Use the nearest `antioch.yaml` in the current directory or its parents.
@@ -126,15 +126,15 @@ A **project** is a source directory with `antioch.yaml`, Python dependencies, an
 | Need | Start here |
 |---|---|
 | Run a script in an existing session | `antioch service exec -- python src/main.py` |
-| Iterate without restarting the simulator | [Jupyter kernel](../agentic-simulation/references/jupyter.md) |
+| Iterate without restarting the simulator | [Jupyter kernel](../agentic-simulation/topics/jupyter.md) |
 | Record inputs, checks, results, and artifacts | `antioch scenario run NAME`; [scenario design](../scenario-design/SKILL.md) |
-| Run a named selection of scenarios and cases | `antioch suite run NAME`; [suite YAML](references/suites.md) |
+| Run a named selection of scenarios and cases | `antioch suite run NAME`; [suite YAML](topics/suites.md) |
 
 `antioch session new` builds when needed and adds a session. Direct commands
 never allocate compute: use `--session SESSION_ID`, `--run RUN_ID` for a
 session a run used while that session remains live, or your only running session of this project that you
 started. Ambiguous selection is refused. Scenario and suite dispatch can
-obtain compute or target a session explicitly. Without a target, Antioch reuses sessions it started for your runs, never one you started yourself. Both count toward the same session quota. See [sessions](references/sessions.md) for selection, concurrency, and release.
+obtain compute or target a session explicitly. Without a target, Antioch reuses sessions it started for your runs, never one you started yourself. Both count toward the same session quota. See [sessions](topics/sessions.md) for selection, concurrency, and release.
 
 A **scenario** is a typed Python evaluation; a **case** supplies parameter
 values. A **suite** selects scenarios and cases in YAML. Each execution
@@ -176,19 +176,19 @@ Load the guide for the operation you need:
 
 | Task | Guide |
 |---|---|
-| `init`, `setup`, `version`: install tools, create projects, inspect versions, change images | [Environment](references/environment.md) |
-| Services, resources, routes, source mappings | [Manifest](references/manifest.md) |
-| `session`, `service`, `jupyter`: inspect/use/release compute, sync files, forward ports, open streams | [Sessions](references/sessions.md) |
-| `scenario`: collect, dispatch, filter, download, cancel, delete, or rerun evaluations | [Scenarios](references/scenarios.md) |
-| `suite`: collect, run, summarize, compare, cancel, delete, or repeat groups | [Suites](references/suites.md) |
-| `asset`: find, load, publish, verify, or repair reusable content | [Assets](references/assets.md) |
-| `auth`, including `auth registry`: identity and image access | [Authentication](references/auth.md) |
-| `secret`: store API keys and tokens that services read | [Manifest](references/manifest.md#secrets) |
-| ROS bridge and cross-service traffic | [ROS 2](references/ros2.md) |
+| `init`, `setup`, `version`: install tools, create projects, inspect versions, change images | [Environment](topics/environment.md) |
+| Services, resources, routes, source mappings | [Manifest](topics/manifest.md) |
+| `session`, `service`, `jupyter`: inspect/use/release compute, sync files, forward ports, open streams | [Sessions](topics/sessions.md) |
+| `scenario`: collect, dispatch, filter, download, cancel, delete, or rerun evaluations | [Scenarios](topics/scenarios.md) |
+| `suite`: collect, run, summarize, compare, cancel, delete, or repeat groups | [Suites](topics/suites.md) |
+| `asset`: find, load, publish, verify, or repair reusable content | [Assets](topics/assets.md) |
+| `auth`, including `auth registry`: identity and image access | [Authentication](topics/auth.md) |
+| `secret`: store API keys and tokens that services read | [Manifest](topics/manifest.md#secrets) |
+| ROS bridge and cross-service traffic | [ROS 2](topics/ros2.md) |
 | ROS 2 nodes, tf2, Nav2, MoveIt 2, ros2_control against the simulator | [ROS 2](../ros2/SKILL.md) |
-| Script startup, native state, and rendering configuration | [Simulation code](references/simulation-code.md) |
-| Automate sessions, commands, submissions, and history in Python | [Python client](references/python-client.md) |
-| Diagnose a session or scenario failure | [Troubleshooting](references/troubleshooting.md) |
+| Script startup, native state, and rendering configuration | [Simulation code](topics/simulation-code.md) |
+| Automate sessions, commands, submissions, and history in Python | [Python client](topics/python-client.md) |
+| Diagnose a session or scenario failure | [Troubleshooting](topics/troubleshooting.md) |
 | Write or run a workflow, start a session on workflows | the antioch-workflows skill, when installed (SDK 0.6 and later) |
 
 Use [agentic simulation](../agentic-simulation/SKILL.md) for the experiment

@@ -12,7 +12,7 @@ message packages. ROS service images next to it can run another
 distribution; [distributions](#distributions) covers what that costs. Load
 [Isaac Sim](../isaac-sim-6/SKILL.md) for scene code and
 [Antioch platform](../antioch-platform/SKILL.md) for services and sessions;
-its [ROS 2 guide](../antioch-platform/references/ros2.md) owns discovery and
+its [ROS 2 guide](../antioch-platform/topics/ros2.md) owns discovery and
 routes between services.
 
 The references adapt community and NVIDIA guidance to this runtime; each
@@ -151,7 +151,7 @@ the run's timeout does.
 - A ROS camera optical frame looks along `+Z` with `+Y` down; a USD camera
   looks along `-Z` with `+Y` up.
 
-[tf2 and time](references/tf2-and-time.md) covers lookups, static and
+[tf2 and time](topics/tf2-and-time.md) covers lookups, static and
 dynamic broadcasters, and the errors they raise.
 
 ## Evidence
@@ -169,11 +169,11 @@ Record these as scenario checks through
 
 | Task | Guide |
 |---|---|
-| Bridge graphs, sensors, clock, TF, odometry, simulation-control services | [Isaac ROS 2 bridge](references/isaac-ros2-bridge.md) |
-| Frames, tf2 lookups, sim time, URDF and `robot_state_publisher` | [tf2 and time](references/tf2-and-time.md) |
-| Nodes, executors, QoS, discovery failures, launch | [Nodes and QoS](references/nodes-and-qos.md) |
-| Nav2 bringup, costmaps, localization, the simple commander | [Nav2](references/nav2.md) |
-| MoveIt 2, ros2_control, topic-based hardware | [MoveIt 2 and ros2_control](references/moveit2-ros2-control.md) |
+| Bridge graphs, sensors, clock, TF, odometry, simulation-control services | [Isaac ROS 2 bridge](topics/isaac-ros2-bridge.md) |
+| Frames, tf2 lookups, sim time, URDF and `robot_state_publisher` | [tf2 and time](topics/tf2-and-time.md) |
+| Nodes, executors, QoS, discovery failures, launch | [Nodes and QoS](topics/nodes-and-qos.md) |
+| Nav2 bringup, costmaps, localization, the simple commander | [Nav2](topics/nav2.md) |
+| MoveIt 2, ros2_control, topic-based hardware | [MoveIt 2 and ros2_control](topics/moveit2-ros2-control.md) |
 
 Use [research](../antioch-research/SKILL.md) for exact APIs and parameters.
 `research_versions` shows which ROS corpora are live: `ros2-docs`,
