@@ -1,6 +1,6 @@
 ---
 name: isaac-lab-3
-version: "1.3.4"
+version: "1.4.0"
 description: Use for Isaac Lab environments, manager terms, controllers, RL training, teleoperation, demonstrations, Mimic, imitation learning, resets, backend migration, and scaling on Antioch. Covers XYZW quaternions, ProxyArray, indexed writes, and PhysX/Newton selection; use Isaac Sim for plain scenes and scenario-design for recorded verdicts.
 ---
 
@@ -10,6 +10,13 @@ The pin is **Isaac Lab 3.0.0-beta2 on Isaac Sim 6.0.1**. Load
 [Antioch platform](../antioch-platform/SKILL.md) for project/session setup and
 [research](../antioch-research/SKILL.md) for the selected runtime's
 signatures and source; beta APIs can change.
+
+This copy is for a session project, which has an `antioch.yaml`, and for a
+workflow task on `antioch.Image.isaac_lab()`, which runs Antioch's engine
+image at this pin. Add the Isaac Lab extension with
+`uv run antioch extension add isaac-lab` and its copy of this skill replaces
+this one, and `antioch.Image.isaac_lab()` runs NVIDIA's Isaac Lab 3.0.0 on
+Isaac Sim 6.2.0.
 
 ## Startup and stepping
 

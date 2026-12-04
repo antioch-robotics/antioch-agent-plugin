@@ -1,5 +1,11 @@
 # Script startup and engine configuration
 
+This page is for a session project's scripts and kernels. In a workflow
+task, start Isaac Sim with `start_isaac_sim(IsaacSimConfig(...))` from the
+Isaac Sim extension, whose config takes the same fields as
+`SimulationConfig` below
+([simulation in tasks](../../antioch-workflows/references/simulation.md)).
+
 Keep reusable setup and stepping in functions. A plain script owns startup;
 put simulator imports inside functions after it. This bounded Isaac Sim
 probe advances one second of physics:

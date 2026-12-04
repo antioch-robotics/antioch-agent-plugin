@@ -1,6 +1,6 @@
 ---
 name: isaac-sim-6
-version: "1.4.5"
+version: "1.5.0"
 description: Use for Isaac Sim scene, USD, physics, robot, sensor, rendering, and synthetic-data code in Antioch. Covers startup and native API boundaries; load the task-specific reference for worked examples and depth. Use isaac-lab-3 for Lab environments and scenario-design for evaluations.
 ---
 
@@ -11,6 +11,11 @@ local simulator; Antioch runs it in the remote simulator service. Load
 [Antioch platform](../antioch-platform/SKILL.md) for project and session
 setup; its [environment guide](../antioch-platform/references/environment.md)
 owns engine selection and dependencies.
+
+This copy is for a session project, which has an `antioch.yaml`. For Isaac
+Sim in a workflow task, add the Isaac Sim extension with
+`uv run antioch extension add isaac-sim`: its copy of this skill replaces
+this one and starts Kit with `start_isaac_sim`.
 
 The domain references adapt NVIDIA's specialist guidance at the startup,
 import, and execution boundaries below; each names its upstream source.

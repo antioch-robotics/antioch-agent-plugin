@@ -7,13 +7,42 @@ ignore rules. Use the project's virtual environment for the SDK and CLI, and
 preserve deliberate dependency and engine pins.
 
 `antioch version --json` reports component versions, including the
-deployment and API host the CLI talks to. MCP executables resolve on the
-agent's launch PATH: activating a shell environment later does not switch an
-already-running adapter.
+deployment and API host the CLI talks to. Setup's MCP servers start with
+`uv run` in a uv project and from the agent's launch PATH elsewhere. An
+agent starts them when a session starts, so a running server keeps the
+environment it started in.
 
 Private source-image credentials use `antioch auth registry login HOST`.
 
 ## Create a project
+
+A new project is a uv project with the SDK and one run of setup. The SDK is
+the package `antioch-sim`; `antioch-py` on PyPI is Antioch's previous SDK and
+is not this one. In an empty directory:
+
+```bash
+uv init
+uv add antioch-sim
+uv run antioch setup
+uv run antioch workflow run hello.py
+```
+
+Setup signs in through the browser, declares Antioch's package index in
+`pyproject.toml`, adds the MCP server and skills of every installed Antioch
+package (`antioch-research` and `antioch-jupyter` from the SDK, and
+`antioch-<name>` from each extension) for the coding agents it finds, and
+writes `hello.py`, a first workflow, for an organization that has workflows,
+which are in alpha. It asks nothing and needs no activated environment.
+[Antioch platform](../SKILL.md#set-up-a-project) covers installing uv,
+signing in and adding extensions. This project has no `antioch.yaml` and
+needs none.
+
+### A session project
+
+A project that runs its services in sessions keeps them in `antioch.yaml`.
+Create one only when asked for sessions or `antioch.yaml`, or when setup says
+workflows are not on for the organization: a session holds paid compute
+until it is released.
 
 For authorized authoring in an empty directory, choose the selected SDK
 release and package source. This public uv example uses Python 3.12:
@@ -23,6 +52,7 @@ uv init --bare --python ">=3.12,<3.13"
 uv python pin 3.12
 uv add --compile-bytecode "antioch-sim[isaac-sim]==<sdk-version>"
 uv run antioch init --engine isaac-sim-6.0.1 --json
+uv run antioch setup
 ```
 
 Use `antioch-sim[isaac-lab]` and engine `isaac-lab-3.0` for Lab; with one
@@ -87,18 +117,16 @@ use those digests, saved parameters and the saved bundle.
 
 ## Install and update
 
-```bash
-antioch setup --dry-run
-```
+[Antioch platform](../SKILL.md#set-up-a-project) shows how to add, remove
+and upgrade the SDK and extensions, which files change and when the agent
+needs a new session. Setup changes nothing when nothing changed;
+`--dry-run` shows what it would do. Read each row setup prints even when the
+command fails.
 
-Run the non-dry operation only when plugin installation or update is
-requested. `antioch setup` configures the deployment's plugin for detected
-Claude Code and Codex clients, then tests existing sign-in and Research
-without logging in; read each component result even if the command fails.
-
-Antioch never installs or upgrades the SDK. For a requested upgrade, rerun the
-user's own package-manager install with the new exact version, preserving
-their engine extra, pins, and lockfile. An untagged engine image follows in
+Upgrade only when asked: `uv lock --upgrade-package antioch-sim`, then
+`uv run antioch setup`, keeps the user's engine extra and pins. A project
+that pins an exact version needs `uv add` with the new exact version
+instead. An untagged engine image follows in
 the next new session; a tagged one stays on its tag, which you change only
 when asked. A live session keeps its image.
 

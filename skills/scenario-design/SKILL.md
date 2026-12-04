@@ -1,6 +1,6 @@
 ---
 name: scenario-design
-version: "1.4.22"
+version: "1.4.26"
 description: Use when authoring Antioch scenarios, typed cases, measured checks, results, artifacts, or telemetry. Covers evaluation and recording; use antioch-platform for dispatch/history and the Isaac skills for native simulator code.
 ---
 
@@ -62,11 +62,12 @@ Decorator keywords: `name`, `description`, `tags`, `cases`, `config`,
 `blueprint`, `capture`, `service`, `profile`, `restart_services`, and
 `kit_cache`.
 
-`kit_cache` names a folder, such as a workflow task's volume, that each run
-loads Isaac Sim's Kit cache from before Isaac Sim starts and saves it to when
-it passes, so its first frames skip compiling what an earlier run did. Plain
-code calls `antioch.load_kit_cache(path)` before `antioch.start_simulation()`
-and `antioch.save_kit_cache(path)` once it has rendered.
+`config` and `kit_cache` belong to a session project's scenarios, which run
+in sessions from `antioch session new`: the runner starts Isaac Sim from
+`config` and keeps Kit's cache in the `kit_cache` folder. A scenario in a workflow task declares `config=None`,
+and the task starts Isaac Sim itself with
+`start_isaac_sim(config, kit_cache=path)` from `antioch-isaac-sim`, which
+loads the cache before Kit starts and saves it when the task returns.
 
 `service` selects an eligible active container; it does not activate a profile. Omit it only when the active graph has one eligible service. `profile` includes helper services in the dispatched revision; `restart_services` restarts their processes and waits for fresh health before each managed run. Direct calls apply neither policy. For development with those helpers, or to target a session explicitly, start the required graph with `antioch session new --profile perception`. A submitted bundle reaches every mapped service, but a service outside `restart_services` keeps its existing process. If its files differ from those that process started with, the run reports earlier service code. Restart that helper between runs or add it to this policy. See [manifest services](../antioch-platform/references/manifest.md#services-and-images) and [restart behavior](../antioch-platform/references/sessions.md#run-and-sync-source).
 
@@ -94,6 +95,16 @@ unexpected exceptions still produce `ERRORED`.
 Keep thresholds and summaries in JSON results and do not write the reserved `checks` key. `run.add_results({...})` stores several results together; values must be finite, JSON-compatible values, so convert arrays and tensors before storing a small summary. Keep large arrays, tables, images, and files in artifacts instead. Artifact names are unique within a run; use `name=` when files share a basename. `output` and `telemetry` are reserved artifact names. An artifact uploads when `add_artifact` is called; keep many small files in one archive to avoid an upload for each.
 
 `run.params`, `case_id`, `tags`, `scenario_run_id`, `suite_run_id`, `suite`, and `suite_position` describe the current evaluation. `wall_s` and `sim_s` distinguish elapsed wall time from simulation time; `sim_s` can be absent without a simulator, and a loop that steps Newton or MuJoCo-Warp without Kit sets it with `run.set_sim_time(seconds)` ([telemetry](references/telemetry.md#simulation-time-without-kit)). Long loops should call `run.raise_if_cancelled()` so a requested cancellation can stop useful work promptly; it reads a flag refreshed in the background and never waits on the network, so calling it every step is fine. [In-session recording](references/recording.md#cancellation-and-process-exit) explains why a direct call cannot rely on the platform killing its parent process.
+
+## Record a video
+
+```python
+video = run.record_video(name="video.mp4", camera=None, size=(640, 360), fps=20)
+```
+
+Recording runs until `video.stop()` or the scenario ends and attaches three artifacts on stop: the fast-start H.264 MP4 (`video.mp4`), a full-size JPEG poster of the last frame (`video.jpg`), and a 4x2 contact sheet spread across the whole recording (`video.sheet.jpg`).
+
+With Isaac Sim running, `camera=None` captures the active viewport camera through its own fixed-size render product; pass a camera prim path such as `camera="/World/cam"` to record that camera instead. Without Isaac Sim, feed `HxWx3` `uint8` frames with `video.write(rgb)`. Encoding runs on a worker thread behind a bounded queue so frames drop instead of blocking the simulation, and the drop count is recorded as a result only when drops occur. Recording needs `ffmpeg` on `PATH`, which Antioch's engine images include.
 
 ## Telemetry and read-back
 

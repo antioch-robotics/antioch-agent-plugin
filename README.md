@@ -11,6 +11,11 @@ source bundle and run on sessions Antioch starts within quotas, two at a
 time per command unless `--parallel` says otherwise, or with `--session` on
 a session of yours.
 
+This plugin serves projects on SDKs before 0.6. From SDK 0.6, `uv run antioch
+setup` copies these skills into the project and adds the `antioch-research` and
+`antioch-jupyter` servers to the project's own agent settings, so the plugin is
+no longer needed there; setup prints the command that removes it.
+
 ## Capabilities
 
 | Skill | Responsibility |
@@ -54,7 +59,7 @@ bundles no agents that run independently of your harness.
 
 ## How the skills are maintained
 
-Agentic simulation owns the workflow; the platform skill owns CLI/YAML and
+Agentic simulation owns the experiment loop; the platform skill owns CLI/YAML and
 compute concepts. Scenario design owns Python evaluation APIs; the Isaac skills
 supply native simulator knowledge, and the ROS 2 skill the robot stack that
 drives it. Research connects these skills to evidence.
@@ -73,8 +78,11 @@ this plugin. [NOTICE](NOTICE) records provenance and licensing.
 
 ## Install and inspect setup
 
-Install the [Antioch SDK](https://console.antioch.com/docs/quickstart/install-the-sdk)
+These steps apply to an SDK before 0.6. Install the
+[Antioch SDK](https://console.antioch.com/docs/quickstart/install-the-sdk)
 in your project's Python 3.12 virtual environment, then activate it and sign in.
+The SDK is the package `antioch-sim`; `antioch-py` on PyPI is Antioch's
+previous SDK and is not this one.
 From the project directory, preview and apply plugin setup:
 
 ```bash

@@ -1,6 +1,6 @@
 # Telemetry and viewer layouts
 
-The SDK and viewer use **Rerun 0.38.1**; ground additional constructors in
+The SDK and viewer use **Rerun 0.43.0**; ground additional constructors in
 that pin. A scenario or an [`antioch.Telemetry`](#scripts-and-notebooks) scope
 opens one native `rr.RecordingStream` per process and owns its file and live
 sinks. While it is open it is Rerun's global default, so `rr.log`,

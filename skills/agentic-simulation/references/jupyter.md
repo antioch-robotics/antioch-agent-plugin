@@ -1,7 +1,9 @@
 # Iterate in a Jupyter kernel
 
 The `antioch-jupyter` MCP runs stateful Python cells in a session's simulator
-service.
+service. This guide is for a session project, which has an `antioch.yaml`.
+For a workflow task's kernel, add the Jupyter extension with
+`uv run antioch extension add jupyter` and follow its jupyter skill.
 
 ## The loop
 

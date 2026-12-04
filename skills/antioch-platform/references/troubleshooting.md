@@ -1,4 +1,4 @@
-# Diagnose a failed workflow
+# Diagnose a session or scenario failure
 
 Read the exact error and confirm the project, deployment, SDK, session, and
 run identity before changing anything:

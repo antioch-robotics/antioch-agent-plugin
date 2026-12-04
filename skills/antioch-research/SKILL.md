@@ -1,6 +1,6 @@
 ---
 name: antioch-research
-version: "1.3.0"
+version: "1.3.2"
 description: Research native simulation methods, APIs, examples, and source across Isaac Sim, Isaac Lab, Kit, USD, PhysX, Newton, Warp, cuRobo, Cosmos, NuRec, Isaac ROS, RL libraries, Rerun, and ROS 2 Jazzy with tf2, Nav2, MoveIt 2, and ros2_control. Use for cross-library design, custom kernels, authoring, porting, parameter fitting, and diagnosis; platform commands belong to antioch-platform.
 ---
 
@@ -25,6 +25,23 @@ for implementation or `kind="docs"` for documented workflows. Narrow with
 returned corpus IDs or `corpus@version` labels; search accepts comma-separated
 IDs, grep one. Pass artifact handles and ordinals unchanged and follow page
 continuations. Read callers or tests when a declaration leaves usage unclear.
+
+## Know which version you are reading
+
+Every corpus has a version, and each hit prints it as `corpus@version`. A
+hosted corpus is searched at its active version, matched to Antioch's runtime
+images, with one exception: when Isaac Sim or Isaac Lab is installed where
+Research runs and the index keeps that release, that engine's docs and source
+are searched at the installed release. A bare corpus ID follows the same
+rule, and a `corpus@version` label always selects exactly that version.
+`research_versions` lists every indexed version.
+
+Antioch packages installed in the project can bring their own corpora, named
+`antioch-<name>-docs` and `antioch-<name>-source`, such as
+`antioch-thermal-docs`. Research reads them on this computer at the installed
+package's version and lists them in `research_versions` as `installed`. Their
+hits follow the hosted ones under a heading of their own, because the two
+scores do not compare, and they still answer when the hosted index cannot.
 
 ## Follow a question to its source
 
@@ -75,4 +92,4 @@ Label runtime behavior that remains untested.
 | How do I verify a method and preserve evidence? | [Agentic simulation](../agentic-simulation/SKILL.md) and [scenario design](../scenario-design/SKILL.md) |
 | How do I diagnose image, geometry, or timeline output? | [Telemetry](../scenario-design/references/telemetry.md) |
 
-The plugin launches Research with the agent's environment and existing Antioch sign-in; no separate research key is needed. The adapter serves one call at a time and reports busy for overlapping requests, so finish a call before starting another; tool names may carry a host-specific namespace. [Authentication](../antioch-platform/references/auth.md) and [environment setup](../antioch-platform/references/environment.md) explain access and SDK selection. If the index abstains or has no matching version, use official versioned sources and state that gap instead of presenting an unrelated hit as evidence.
+`antioch setup` adds Research as the `antioch-research` MCP server, which uses the agent's environment and existing Antioch sign-in; no separate research key is needed. Its tools reach the agent in the first agent session that starts after setup, so if they are missing, ask the person to start a new agent session in the project folder. If a call answers that the server is busy, retry it once an earlier call returns. Tool names may carry a host-specific namespace. [Authentication](../antioch-platform/references/auth.md) and [environment setup](../antioch-platform/references/environment.md) explain access and SDK selection. If the index abstains or has no matching version, use official versioned sources and state that gap instead of presenting an unrelated hit as evidence.

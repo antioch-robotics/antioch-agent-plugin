@@ -35,4 +35,4 @@ antioch auth registry logout HOST
 
 Login prompts for a username and hidden password or token. Automation can pass `--username` and read the secret with `--password-stdin`; never put it in a command argument, project file, or response. Listing returns host and username without secrets. These credentials let a project pull private source images during [image preparation](environment.md#images-and-source). Only store or remove them when that change is authorized.
 
-Use [environment setup](environment.md) for SDK and plugin installation, [manifest identity](manifest.md#services-and-images) for an organization-bound checkout, and [troubleshooting](troubleshooting.md) for a rejected request. Return to [Antioch platform](../SKILL.md#capability-guides) for the full task index.
+Use [environment setup](environment.md) for SDK installation and `antioch setup`, [manifest identity](manifest.md#services-and-images) for an organization-bound checkout, and [troubleshooting](troubleshooting.md) for a rejected request. Return to [Antioch platform](../SKILL.md#capability-guides) for the full task index.

@@ -1,6 +1,6 @@
 ---
 name: agentic-simulation
-version: "1.3.9"
+version: "1.4.0"
 description: Use when researching, developing, inspecting, testing, or improving simulations with Antioch, including controllers, custom kernels, solver integration, parameter fitting, datasets, policy experiments, and failure analysis. Choose a bounded research, Jupyter, script, or recorded evaluation loop and verify it with measurements and images.
 ---
 
@@ -12,6 +12,15 @@ and a small script need not become a suite. Use [Antioch platform](../antioch-pl
 for project and compute setup.
 
 ## Choose an execution loop
+
+A workflow project, which has no `antioch.yaml`, runs these loops on
+workflows: `antioch workflow run` checks code in a clean process, an
+`antioch.Session` keeps the simulator up between calls, and the Jupyter
+extension's `jupyter_connect(task="RUN/TASK")` runs cells in a task's
+kernel. Load the antioch-workflows skill when it is installed (`antioch
+setup` copies it from SDK 0.6 on), and the jupyter skill once
+`uv run antioch extension add jupyter` has copied it. A session project,
+which has an `antioch.yaml`, uses these:
 
 | Work | Mechanism |
 |---|---|

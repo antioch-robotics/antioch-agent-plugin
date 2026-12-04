@@ -1,6 +1,6 @@
 ---
 name: ros2
-version: "1.1.1"
+version: "1.1.2"
 description: Use for ROS 2 nodes, launch files, parameters, and message flow that drive or observe an Antioch simulation, including rclpy in the Isaac Sim engine, the Isaac ROS 2 bridge, simulation time, tf2, QoS and discovery, Nav2, MoveIt 2, and ros2_control, on Jazzy or another distro in a ROS service image. Service routes belong to antioch-platform and scene code to isaac-sim-6.
 ---
 
@@ -37,6 +37,39 @@ interfaces: `std`, `geometry`, `sensor`, `nav`, `trajectory`, `tf2`,
 from a ROS service image. A custom interface the engine must load needs type
 support built for its bundled Jazzy and Python 3.12; otherwise keep the node
 that uses it in the ROS image.
+
+Build a colcon workspace in a ROS image's task, not in the engine. To keep
+the build between runs, put it in a volume:
+
+- Mount it at one fixed path, such as `/ros_ws`: CMake writes absolute paths
+  into the build tree.
+- Name it by distro, Ubuntu release, architecture, a short hash of the
+  base image's digest (pin it) and the image steps that install the compiler
+  and build dependencies, and the workspace, such as
+  `ros-jazzy-noble-amd64-3f9c2a1e-nav2` (at most 40 characters). Volume
+  names are shared across the organization, so two workspaces need two
+  names. ROS headers come in through `-isystem`, which make's dependency
+  files leave out, so newer headers must start a new cache. The hash covers
+  the steps' text, not what they install, so pin the compiler and dependency
+  packages to versions in those steps; an unpinned step can install newer
+  headers under the same name when the image is rebuilt. GPU, driver and
+  kernel don't belong in the name.
+- Ship the source with the image, for example
+  `add_local_dir("src", "/workspace/src")`, and install `rsync` and `ccache`
+  in its steps. Copy it in by content, then build there:
+  `rsync -rlpc --delete /workspace/src/ /ros_ws/src/` (no `-t`), which
+  rewrites only the files whose content changed. Shipped files are dated
+  when they land, so a build straight from `/workspace` recompiles
+  everything. `rsync --delete` cleans only `src`: when you remove or rename a
+  package, delete its `build/<package>` and `install/<package>` folders in
+  the volume too, or colcon's setup scripts still load it.
+- Keep ccache inside it: `CCACHE_DIR=/ros_ws/.ccache`,
+  `CCACHE_BASEDIR=/ros_ws` and
+  `--cmake-args -DCMAKE_C_COMPILER_LAUNCHER=ccache
+  -DCMAKE_CXX_COMPILER_LAUNCHER=ccache`.
+- Build into one volume from one run at a time. Two runs that build in it at
+  once write over each other's tree, so give concurrent builds volumes of
+  their own.
 
 Exec and health checks skip image entrypoints, so source ROS in the command:
 
